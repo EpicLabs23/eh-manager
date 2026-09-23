@@ -36,6 +36,17 @@ export const updateEhmCommand = async (options) => {
   // from a pre-1.1.4 .env that never had this key.
   const hostMetricsEnabled = current_env_vars.HOST_METRICS_ENABLED === 'true';
 
+  // Postgres/MSSQL/MongoDB/Redis credentials - carried forward from the previous
+  // version's .env, same as encryptionKey/influxToken above. An explicit shell
+  // export still wins, so `export REDIS_PASSWORD=... && eh-manager update-ehm`
+  // (as documented in the update scripts) can override what's on disk.
+  const redisPassword = process.env.REDIS_PASSWORD || current_env_vars.REDIS_PASSWORD || '';
+  const postgresSuperUser = process.env.POSTGRES_SUPER_USER || current_env_vars.POSTGRES_SUPER_USER || '';
+  const postgresSuperUserPassword = process.env.POSTGRES_SUPER_USER_PASSWORD || current_env_vars.POSTGRES_SUPER_USER_PASSWORD || '';
+  const mongoRootUser = process.env.MONGO_ROOT_USER || current_env_vars.MONGO_ROOT_USER || '';
+  const mongoRootPassword = process.env.MONGO_ROOT_PASSWORD || current_env_vars.MONGO_ROOT_PASSWORD || '';
+  const mssqlSaPassword = process.env.MSSQL_SA_PASSWORD || current_env_vars.MSSQL_SA_PASSWORD || '';
+
   const answers = {
     currentVersion,
     newVersion,
@@ -45,7 +56,13 @@ export const updateEhmCommand = async (options) => {
     influxEnabled,
     encryptionKey,
     influxToken,
-    hostMetricsEnabled
+    hostMetricsEnabled,
+    redisPassword,
+    postgresSuperUser,
+    postgresSuperUserPassword,
+    mongoRootUser,
+    mongoRootPassword,
+    mssqlSaPassword
   };
 
   await performEhmUpdate(answers);
