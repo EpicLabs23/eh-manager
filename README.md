@@ -1,6 +1,5 @@
 # EH Manager
 
-Install, update and manage ECP-EHM and other related services
+Installs, updates and manages EHM and related services on a server.
 
-## Documentation
-Available in eh-ducumentation
+Documentation: https://docs.ecpanel.io/eh-manager/eh-manager-instalation
