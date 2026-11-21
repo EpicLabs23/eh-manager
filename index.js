@@ -5,6 +5,7 @@ import { installEhmCommand } from './commands/install-ehm.js';
 import { updateEhmCommand } from './commands/update-ehm.js';
 import { installEpicBackupCommand } from './commands/install-epic-backup.js';
 import { updateEpicBackupCommand } from './commands/update-epic-backup.js';
+import { nginxDefaultPageCommand } from './commands/nginx-default-page.js';
 
 const program = new Command();
 
@@ -33,6 +34,13 @@ program
   .option('--os <os>', 'System Ubuntu version (e.g., 24.04)')
   .option('--influx <enabled>', 'Enable InfluxDB metrics history (true/false)')
   .action(updateEhmCommand);
+
+program
+  .command('nginx-default-page')
+  .description('One-time: show a "No website here yet" page for domains that point at this server but have no site, and refuse HTTPS for them')
+  .option('--dry-run', 'Show what would change without touching nginx')
+  .option('--undo', 'Remove it and re-enable the stock nginx default site')
+  .action(nginxDefaultPageCommand);
 
 // Epic Backup Commands
 program
