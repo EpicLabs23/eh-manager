@@ -6,6 +6,7 @@ import { updateEhmCommand } from './commands/update-ehm.js';
 import { installEpicBackupCommand } from './commands/install-epic-backup.js';
 import { updateEpicBackupCommand } from './commands/update-epic-backup.js';
 import { nginxDefaultPageCommand } from './commands/nginx-default-page.js';
+import { fixDiskQuotaCommand } from './commands/fix-disk-quota.js';
 
 const program = new Command();
 
@@ -41,6 +42,11 @@ program
   .option('--dry-run', 'Show what would change without touching nginx')
   .option('--undo', 'Remove it and re-enable the stock nginx default site')
   .action(nginxDefaultPageCommand);
+
+program
+  .command('fix-disk-quota')
+  .description('Turn disk quotas back on if they stopped working (e.g. after a kernel upgrade). Keeps account limits; safe to run again')
+  .action(fixDiskQuotaCommand);
 
 // Epic Backup Commands
 program
